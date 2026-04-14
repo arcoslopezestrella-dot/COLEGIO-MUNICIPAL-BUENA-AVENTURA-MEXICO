@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COLEGIO MUNICIPAL BUENA AVENTURA MEXICO</title>
+    <link rel="icon" type="image/png" href="img/icono.png">
+    <link rel="stylesheet" href="styleoriginal.css">
+    <style>
+        /* Media Query para pantallas pequeñas */
+        @media (max-width: 500px) {
+            .container {
+                flex-direction: column; /* Apila los divs verticalmente */
+            }
+          }
+    </style>
+</head>
+ <nav>
+        <ul>
+            <a href="index.html">Home</a> 
+            <a href="servicios.html"><li>Terminos y condiciones</li></a>
+            <a href="sobremi.html"><li>Sobre nosotros</li></a>
+            <a href="equipo.html"><li>Equipo</li></a>
+            <a href="contacto.html"><li>Contacto</li></a>
+        </ul>
+    </nav>
+<P></P>
+<body>
+<h1>REALIZA EL SIGUIENTE FORMULARIO PARA EMPEZAR LA INSCRIPCIÓN:</h1>
+<p></p>
+        <form id="muestras" style="display: flex; flex-direction: row; justify-content: space-around; gap: 7px;">
+            <div class="dental1">
+        <img class="diente1" src="img/car1.jpg" alt="imagen-dental">
+            </div>
+            <p></p>
+            <div class="dental2">
+        <img class="diente2" src="img/car2.jpg" alt="imagen-dental2">
+            </div>
+            <p></p>
+            <div class="dental3">
+        <img class="diente3" src="img/car3.jpg" alt="imagen-dental3">
+            </div>
+            <p></p>
+            <div class="dental4">
+        <img class="diente4" src="img/car4.jpg" alt="imagen-dental4">
+            </div>
+            <p></p>
+        </form>
+            <p></p>
+        <form id="formulariodental" style="width: 900px; height: 600px;">
+            <h2>¡REGISTRATE AQUI!</h2>
+            <label>LICENCIATURAS DISPONIBLES:</label>
+            <select id="carrera">
+                <option>Diseño Gráfico</option>
+                <option>Veterinaria</option>
+                <option>Arquitectura</option>
+                <option>Idiomas</option>
+                <option>Otro</option>
+            </select> 
+            <p></p>
+            <label for="nombres"> Nombres:</label><br>
+            <input type="text" id="nombres" name="nombres" required><p></p>
+
+            <label for="apellidos"> Apellidos:</label><br>
+            <input type="text" id="apellidos" name="apellidos" required><p></p>
+
+            <label for="genero"> Género:</label><br>
+            <input type="text" id="genero" name="genero" required><p></p>
+
+            <label for="edad"> Edad:</label><br>
+            <input type="number" id="edad" name="edad" required><p></p>
+
+             <label for="correo"> Correo electrónico:</label><br>
+            <input type="email" id="correo" name="correo" required><p></p>
+
+            <label for="telefono"> Telefono:</label><br>
+            <input type="tel" id="telefono" name="telefono" required><p></p> 
+
+             <label for="direccion"> Dirección:</label><br>
+            <input type="text" id="direccion" name="direccion" required><p></p>
+
+            <label for="coment"> Sugerencias y comentarios:</label><br>
+            <input type="text" id="coment" name="coment" required><p></p>
+
+            <button type="submit"> Enviar </button>
+        </form>
+
+        <p class="mensaje" id="mensaje"></p>
+
+        <script>
+            const url = "https://script.google.com/macros/s/AKfycbzkoqvfhA1mNrrwnPTCqdnTiwefM_Yv7cuumFdbw1jkbHoPA9vqsw1TPcogRy2UIZRHmw/exec";
+
+            document.getElementById("formulariodental")
+            .addEventListener("submit", function(e){
+
+                e.preventDefault();
+                
+                const datos = {
+                    carrera: document.getElementById("carrera").value,
+                    nombres: document.getElementById("nombres").value,
+                    apellidos: document.getElementById("apellidos").value,
+                    genero: document.getElementById("genero").value,
+                    edad: document.getElementById("edad").value,
+                    telefono: document.getElementById("telefono").value,
+                    correo: document.getElementById("correo").value,
+                    direccion: document.getElementById("direccion").value,
+                    coment: document.getElementById("coment").value,
+                };
+
+                fetch(url, {
+                   method: "POST", 
+                   body: JSON.stringify(datos) 
+                })
+                .then(res=> res.json())
+                .then(data => {
+                    document.getElementById("mensaje").innerHTML =
+                    "Datos guardados correctamente";
+                    document.getElementById("formulariodental").reset();
+                })
+                .catch(error => {
+                    document.getElementById("mensaje").innerHTML =
+                    "Error al guardar";
+                });
+
+            });
+
+        </script>
+    <p></p>
+    <footer>
+    <h6> <p class="copy">© 2026 - COLEGIO MUNICIPAL BUENA AVENTURA MEXICO - Todos los derechos reservados</h6></p>
+<p></p>
+<div class="redessociales">
+    <a href="https://www.instagram.com/estrellita_mango2344">
+        <img src="img/instagram.png" alt="instagram" width="80px">
+    </a>
+
+    <a href="https://www.facebook.com/share/14VZ48a7ovL/">
+        <img src="img/facebook.png" alt="facebook" width="80px">
+    </a>
+
+    <a href="https://x.com/EstrellaLo76341">
+        <img src="img/twitter.png" alt="twitter" width="80px">
+    </a>
+
+    <a href="https://www.tiktok.com/@camarn.empanizado?_r=1&_t=ZS-94uqLCJtMlL">
+        <img src="img/tiktok.png" alt="tiktok" width="80px">
+    </a>
+</div>
+    </footer>
+</body>
+</html>
